@@ -4,8 +4,6 @@ Install Yosys, nextpnr, Icarus Verilog and RISC-V GCC on **Arch Linux** for **La
 
 ## 1. Install OSS CAD Suite
  
-Prebuilt, so there is nothing to compile. The download is about 650 MB.
- 
 ```bash
 cd ~
 curl -LO https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-25/oss-cad-suite-linux-x64-20261225.tgz
@@ -17,8 +15,7 @@ source ~/.bashrc
 
  
 ## 2. Install RISC-V GCC
- 
-OSS CAD Suite does not include it.
+
  
 ```bash
 sudo pacman -Syu --needed riscv64-elf-gcc riscv64-elf-binutils
