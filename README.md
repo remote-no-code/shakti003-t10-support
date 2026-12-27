@@ -38,29 +38,20 @@ cd fm_kit
 make check-tools
 make hardware
 ```
+Tools:
+<img width="977" height="32" alt="image" src="https://github.com/user-attachments/assets/cce80da2-1199-4cce-829a-f7323b9e7886" />
 
 When it finishes, you should see `FPGA design ready`.
 
 <img width="1641" height="145" alt="image" src="https://github.com/user-attachments/assets/ad45ed3f-51ed-4c15-94d5-426e41be3117" />
 
-## 5. Flash the Board
-
-Connect the board, then run these from the project's main folder.
-
-```bash
-cd fm_kit
-make flash APP=firmware/main.c
-```
-<img width="1017" height="585" alt="image" src="https://github.com/user-attachments/assets/77e29083-2f80-4eb9-bf67-02234cc723ee" />
-
-## 6. General Build 
+## 5. General Build 
 
 Run from the project's main folder.
 
 ```bash
 make check-tools
 make build
-make flash
 ```
 
 
