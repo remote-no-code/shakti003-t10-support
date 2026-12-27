@@ -2,35 +2,30 @@
 
 Install Yosys, nextpnr, Icarus Verilog and RISC-V GCC on **Arch Linux** for **Lattice iCE40 development**.
 
-## 1. Packages
-
+## 1. Install OSS CAD Suite
+ 
+Prebuilt, so there is nothing to compile. The download is about 650 MB.
+ 
 ```bash
-sudo pacman -Syu --needed yosys iverilog riscv64-elf-gcc riscv64-elf-binutils \
-  base-devel cmake git python libftdi boost eigen
+cd ~
+curl -LO https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-25/oss-cad-suite-linux-x64-20261225.tgz
+tar -xzf oss-cad-suite-linux-x64-20261225.tgz
+echo 'export PATH="$HOME/oss-cad-suite/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
 ```
 
-## 2. IceStorm (required by nextpnr)
 
+ 
+## 2. Install RISC-V GCC
+ 
+OSS CAD Suite does not include it.
+ 
 ```bash
-git clone https://github.com/YosysHQ/icestorm.git
-cd icestorm
-make -j$(nproc) && sudo make install
-cd ..
+sudo pacman -Syu --needed riscv64-elf-gcc riscv64-elf-binutils
 ```
-
-## 3. nextpnr (from source)
-
-```bash
-git clone --recursive https://github.com/YosysHQ/nextpnr.git
-cd nextpnr
-cmake -B build -DARCH=ice40 -DICESTORM_INSTALL_PREFIX=/usr/local
-cmake --build build -j$(nproc)    # use -j2 if low on RAM
-sudo cmake --install build
-cd ..
-```
-
-## 4. Verify
-
+ 
+## 3. Verify
+ 
 ```bash
 yosys -V
 iverilog -V | head -n 1
