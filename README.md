@@ -29,3 +29,39 @@ iverilog -V | head -n 1
 nextpnr-ice40 --version
 riscv64-elf-gcc --version | head -n 1
 ```
+## 4. Build the FM Kit
+
+Run from the project's main folder.
+
+```bash
+cd fm_kit
+make check-tools
+make hardware
+```
+
+When it finishes, you should see `FPGA design ready`.
+
+<img width="1641" height="145" alt="image" src="https://github.com/user-attachments/assets/ad45ed3f-51ed-4c15-94d5-426e41be3117" />
+
+## 5. Flash the Board
+
+Connect the board, then run these from the project's main folder.
+
+```bash
+cd fm_kit
+make flash APP=firmware/main.c
+```
+<img width="1017" height="585" alt="image" src="https://github.com/user-attachments/assets/77e29083-2f80-4eb9-bf67-02234cc723ee" />
+
+## 6. General Build 
+
+Run from the project's main folder.
+
+```bash
+make check-tools
+make build
+make flash
+```
+
+
+
